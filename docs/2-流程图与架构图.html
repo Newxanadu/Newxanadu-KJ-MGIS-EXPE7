@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三角高程测量电子手簿 - 流程图与架构图</title>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .section {
+            background: white;
+            margin: 20px 0;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #007AFF;
+            text-align: center;
+            border-bottom: 3px solid #007AFF;
+            padding-bottom: 15px;
+        }
+        h2 {
+            color: #333;
+            border-left: 5px solid #007AFF;
+            padding-left: 15px;
+            margin-top: 30px;
+        }
+        .svg-container {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0;
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        svg {
+            display: block;
+            margin: 0 auto;
+        }
+        .description {
+            background: #f0f8ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #007AFF;
+        }
+    </style>
+</head>
+<body>
+    <h1>三角高程控制测量电子手簿 - 流程图与架构图</h1>
+
+    <!-- MVVM架构图 -->
+    <div class="section">
+        <h2>一、MVVM架构图</h2>
+        <div class="description">
+            <strong>说明：</strong>本应用采用MVVM（Model-View-ViewModel）架构模式，清晰地分离了数据层、业务逻辑层和视图层。数据通过Flow实现响应式传递，UI自动响应数据变化。
+        </div>
+        <div class="svg-container">
+            <svg width="1200" height="700" xmlns="http://www.w3.org/2000/svg">
+                <!-- 标题 -->
+                <text x="600" y="30" font-size="24" font-weight="bold" text-anchor="middle" fill="#007AFF">MVVM架构图</text>
+                
+                <!-- View层 -->
+                <rect x="50" y="80" width="300" height="550" fill="#E3F2FD" stroke="#007AFF" stroke-width="2" rx="10"/>
+                <text x="200" y="110" font-size="20" font-weight="bold" text-anchor="middle" fill="#007AFF">View（视图层）</text>
+                
+                <!-- View层组件 -->
+                <rect x="75" y="140" width="250" height="60" fill="#BBDEFB" stroke="#1976D2" stroke-width="2" rx="5"/>
+                <text x="200" y="165" font-size="14" font-weight="bold" text-anchor="middle">MeasurementListScreen</text>
+                <text x="200" y="185" font-size="12" text-anchor="middle" fill="#555">测量记录列表界面</text>
+                
+                <rect x="75" y="220" width="250" height="60" fill="#BBDEFB" stroke="#1976D2" stroke-width="2" rx="5"/>
+                <text x="200" y="245" font-size="14" font-weight="bold" text-anchor="middle">AddEditMeasurementScreen</text>
+                <text x="200" y="265" font-size="12" text-anchor="middle" fill="#555">添加/编辑界面</text>
+                
+                <rect x="75" y="300" width="250" height="60" fill="#BBDEFB" stroke="#1976D2" stroke-width="2" rx="5"/>
+                <text x="200" y="325" font-size="14" font-weight="bold" text-anchor="middle">MeasurementDetailScreen</text>
+                <text x="200" y="345" font-size="12" text-anchor="middle" fill="#555">详情界面</text>
+                
+                <rect x="75" y="380" width="250" height="60" fill="#BBDEFB" stroke="#1976D2" stroke-width="2" rx="5"/>
+                <text x="200" y="405" font-size="14" font-weight="bold" text-anchor="middle">StatisticsScreen</text>
+                <text x="200" y="425" font-size="12" text-anchor="middle" fill="#555">统计分析界面</text>
+                
+                <rect x="75" y="460" width="250" height="60" fill="#90CAF9" stroke="#1976D2" stroke-width="2" rx="5"/>
+                <text x="200" y="485" font-size="14" font-weight="bold" text-anchor="middle">CommonComponents</text>
+                <text x="200" y="505" font-size="12" text-anchor="middle" fill="#555">通用UI组件</text>
+                
+                <rect x="75" y="540" width="250" height="60" fill="#90CAF9" stroke="#1976D2" stroke-width="2" rx="5"/>
+                <text x="200" y="565" font-size="14" font-weight="bold" text-anchor="middle">Theme</text>
+                <text x="200" y="585" font-size="12" text-anchor="middle" fill="#555">iOS风格主题</text>
+                
+                <!-- ViewModel层 -->
+                <rect x="450" y="80" width="300" height="550" fill="#FFF3E0" stroke="#FF9800" stroke-width="2" rx="10"/>
+                <text x="600" y="110" font-size="20" font-weight="bold" text-anchor="middle" fill="#FF9800">ViewModel（视图模型层）</text>
+                
+                <!-- ViewModel组件 -->
+                <rect x="475" y="160" width="250" height="80" fill="#FFE0B2" stroke="#F57C00" stroke-width="2" rx="5"/>
+                <text x="600" y="190" font-size="14" font-weight="bold" text-anchor="middle">MeasurementViewModel</text>
+                <text x="600" y="210" font-size="11" text-anchor="middle" fill="#555">• 管理UI状态</text>
+                <text x="600" y="225" font-size="11" text-anchor="middle" fill="#555">• 处理业务逻辑</text>
+                
+                <rect x="475" y="260" width="250" height="100" fill="#FFCC80" stroke="#F57C00" stroke-width="2" rx="5"/>
+                <text x="600" y="285" font-size="13" font-weight="bold" text-anchor="middle">状态管理</text>
+                <text x="600" y="305" font-size="11" text-anchor="middle" fill="#555">allMeasurements: StateFlow</text>
+                <text x="600" y="320" font-size="11" text-anchor="middle" fill="#555">measurementCount: StateFlow</text>
+                <text x="600" y="335" font-size="11" text-anchor="middle" fill="#555">averageHeightDiff: StateFlow</text>
+                <text x="600" y="350" font-size="11" text-anchor="middle" fill="#555">（响应式数据流）</text>
+                
+                <rect x="475" y="380" width="250" height="120" fill="#FFCC80" stroke="#F57C00" stroke-width="2" rx="5"/>
+                <text x="600" y="405" font-size="13" font-weight="bold" text-anchor="middle">业务方法</text>
+                <text x="600" y="425" font-size="11" text-anchor="middle" fill="#555">insertMeasurement()</text>
+                <text x="600" y="440" font-size="11" text-anchor="middle" fill="#555">updateMeasurement()</text>
+                <text x="600" y="455" font-size="11" text-anchor="middle" fill="#555">deleteMeasurement()</text>
+                <text x="600" y="470" font-size="11" text-anchor="middle" fill="#555">loadSampleData()</text>
+                <text x="600" y="485" font-size="11" text-anchor="middle" fill="#555">generateCSVData()</text>
+                
+                <!-- Model层 -->
+                <rect x="850" y="80" width="300" height="550" fill="#E8F5E9" stroke="#4CAF50" stroke-width="2" rx="10"/>
+                <text x="1000" y="110" font-size="20" font-weight="bold" text-anchor="middle" fill="#4CAF50">Model（数据层）</text>
+                
+                <!-- Model组件 -->
+                <rect x="875" y="140" width="250" height="70" fill="#C8E6C9" stroke="#388E3C" stroke-width="2" rx="5"/>
+                <text x="1000" y="165" font-size="14" font-weight="bold" text-anchor="middle">MeasurementRepository</text>
+                <text x="1000" y="185" font-size="11" text-anchor="middle" fill="#555">数据仓库（封装数据访问）</text>
+                <text x="1000" y="200" font-size="11" text-anchor="middle" fill="#555">提供统一数据接口</text>
+                
+                <rect x="875" y="230" width="250" height="70" fill="#C8E6C9" stroke="#388E3C" stroke-width="2" rx="5"/>
+                <text x="1000" y="255" font-size="14" font-weight="bold" text-anchor="middle">MeasurementDao</text>
+                <text x="1000" y="275" font-size="11" text-anchor="middle" fill="#555">数据访问对象（SQL操作）</text>
+                <text x="1000" y="290" font-size="11" text-anchor="middle" fill="#555">返回Flow响应式数据流</text>
+                
+                <rect x="875" y="320" width="250" height="70" fill="#C8E6C9" stroke="#388E3C" stroke-width="2" rx="5"/>
+                <text x="1000" y="345" font-size="14" font-weight="bold" text-anchor="middle">MeasurementDatabase</text>
+                <text x="1000" y="365" font-size="11" text-anchor="middle" fill="#555">Room数据库（单例模式）</text>
+                <text x="1000" y="380" font-size="11" text-anchor="middle" fill="#555">SQLite本地存储</text>
+                
+                <rect x="875" y="410" width="250" height="70" fill="#A5D6A7" stroke="#388E3C" stroke-width="2" rx="5"/>
+                <text x="1000" y="435" font-size="14" font-weight="bold" text-anchor="middle">MeasurementEntity</text>
+                <text x="1000" y="455" font-size="11" text-anchor="middle" fill="#555">数据实体（16个字段 v2.0）</text>
+                <text x="1000" y="470" font-size="11" text-anchor="middle" fill="#555">测量记录+检核数据模型</text>
+                
+                <rect x="875" y="500" width="250" height="90" fill="#A5D6A7" stroke="#388E3C" stroke-width="2" rx="5"/>
+                <text x="1000" y="525" font-size="14" font-weight="bold" text-anchor="middle">SampleDataGenerator</text>
+                <text x="1000" y="545" font-size="11" text-anchor="middle" fill="#555">样例数据生成器</text>
+                <text x="1000" y="560" font-size="11" text-anchor="middle" fill="#555">10组专业测量样例</text>
+                <text x="1000" y="575" font-size="11" text-anchor="middle" fill="#555">含检核数据（v2.0）</text>
+                
+                <!-- 数据流箭头 -->
+                <!-- View -> ViewModel -->
+                <defs>
+                    <marker id="arrowblue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                        <path d="M0,0 L0,6 L9,3 z" fill="#007AFF" />
+                    </marker>
+                    <marker id="arroworange" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                        <path d="M0,0 L0,6 L9,3 z" fill="#FF9800" />
+                    </marker>
+                    <marker id="arrowgreen" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                        <path d="M0,0 L0,6 L9,3 z" fill="#4CAF50" />
+                    </marker>
+                </defs>
+                
+                <!-- 用户操作 -->
+                <line x1="350" y1="250" x2="450" y2="250" stroke="#007AFF" stroke-width="2" marker-end="url(#arrowblue)"/>
+                <text x="400" y="245" font-size="11" text-anchor="middle" fill="#007AFF">用户操作</text>
+                
+                <!-- 状态更新 -->
+                <line x1="450" y1="350" x2="350" y2="350" stroke="#FF9800" stroke-width="2" marker-end="url(#arroworange)"/>
+                <text x="400" y="345" font-size="11" text-anchor="middle" fill="#FF9800">状态更新</text>
+                
+                <!-- ViewModel -> Repository -->
+                <line x1="750" y1="250" x2="850" y2="180" stroke="#FF9800" stroke-width="2" marker-end="url(#arrowgreen)"/>
+                <text x="800" y="210" font-size="11" text-anchor="middle" fill="#FF9800">调用数据接口</text>
+                
+                <!-- Repository -> ViewModel -->
+                <line x1="850" y1="200" x2="750" y2="300" stroke="#4CAF50" stroke-width="2" marker-end="url(#arroworange)"/>
+                <text x="800" y="260" font-size="11" text-anchor="middle" fill="#4CAF50">Flow数据流</text>
+                
+                <!-- 注释 -->
+                <rect x="50" y="650" width="1100" height="30" fill="#FFF9C4" stroke="#FBC02D" stroke-width="1" rx="5"/>
+                <text x="600" y="670" font-size="12" text-anchor="middle" fill="#555">
+                    <tspan font-weight="bold">数据流向：</tspan>用户操作 → ViewModel处理 → Repository访问 → 数据库存储 → Flow响应式返回 → UI自动更新
+                </text>
+            </svg>
+        </div>
+    </div>
+
+    <!-- 应用主流程图 -->
+    <div class="section">
+        <h2>二、应用主流程图</h2>
+        <div class="description">
+            <strong>说明：</strong>展示用户从启动应用到完成各种操作的完整流程，包括数据录入、查看、编辑、删除、统计和导出等功能。
+        </div>
+        <div class="svg-container">
+            <svg width="1300" height="900" xmlns="http://www.w3.org/2000/svg">
+                <!-- 标题 -->
+                <text x="650" y="30" font-size="24" font-weight="bold" text-anchor="middle" fill="#007AFF">应用主流程图</text>
+                
+                <!-- 开始 -->
+                <ellipse cx="650" cy="80" rx="80" ry="35" fill="#4CAF50" stroke="#2E7D32" stroke-width="2"/>
+                <text x="650" y="88" font-size="16" font-weight="bold" text-anchor="middle" fill="white">启动应用</text>
+                
+                <!-- 主页面 -->
+                <rect x="550" y="140" width="200" height="60" fill="#007AFF" stroke="#0051D5" stroke-width="2" rx="10"/>
+                <text x="650" y="165" font-size="15" font-weight="bold" text-anchor="middle" fill="white">主页面</text>
+                <text x="650" y="185" font-size="12" text-anchor="middle" fill="white">（测量记录列表）</text>
+                
+                <!-- 箭头 -->
+                <line x1="650" y1="115" x2="650" y2="140" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+                
+                <defs>
+                    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L9,3 z" fill="#333" />
+                    </marker>
+                </defs>
+                
+                <!-- 判断：是否有数据 -->
+                <path d="M 550 240 L 650 280 L 750 240 L 650 200 Z" fill="#FFF3E0" stroke="#FF9800" stroke-width="2"/>
+                <text x="650" y="245" font-size="13" font-weight="bold" text-anchor="middle">有数据?</text>
+                
+                <line x1="650" y1="200" x2="650" y2="240" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+                
+                <!-- 否 - 空状态 -->
+                <rect x="200" y="250" width="180" height="50" fill="#FFF9C4" stroke="#FBC02D" stroke-width="2" rx="8"/>
+                <text x="290" y="280" font-size="13" text-anchor="middle">显示空状态</text>
+                
+                <line x1="550" y1="260" x2="380" y2="275" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+                <text x="450" y="265" font-size="11" fill="#666">否</text>
+                
+                <!-- 加载样例数据 -->
+                <rect x="200" y="330" width="180" height="50" fill="#C8E6C9" stroke="#4CAF50" stroke-width="2" rx="8"/>
+                <text x="290" y="360" font-size="13" text-anchor="middle">加载样例数据</text>
+                
+                <line x1="290" y1="300" x2="290" y2="330" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+                
+                <!-- 样例数据回到主页 -->
+                <path d="M 200 355 Q 100 355 100 170 Q 100 170 550 170" stroke="#4CAF50" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+                
+                <!-- 是 - 显示列表 -->
+                <rect x="850" y="250" width="180" height="50" fill="#E3F2FD" stroke="#1976D2" stroke-width="2" rx="8"/>
+                <text x="940" y="280" font-size="13" text-anchor="middle">显示记录列表</text>
+                
+                <line x1="750" y1="260" x2="850" y2="275" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+                <text x="800" y="265" font-size="11" fill="#666">是</text>
+                
+                <!-- 用户操作选择 -->
+                <path d="M 550 370 L 650 420 L 750 370 L 650 320 Z" fill="#E1BEE7" stroke="#9C27B0" stroke-width="2"/>
+                <text x="650" y="370" font-size="13" font-weight="bold" text-anchor="middle">用户</text>
+                <text x="650" y="385" font-size="13" font-weight="bold" text-anchor="middle">操作</text>
+                
+                <line x1="650" y1="280" x2="650" y2="320" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+                <path d="M 940 300 Q 940 370 750 370" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+                
+                <!-- 添加记录分支 -->
+                <rect x="100" y="480" width="150" height="50" fill="#BBDEFB" stroke="#1976D2" stroke-width="2" rx="8"/>
+                <text x="175" y="510" font-size="13" text-anchor="middle">添加记录界面</text>
+                
+                <line x1="550" y1="390" x2="250" y2="505" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+                <text x="380" y="440" font-size="11" fill="#666">点击+</text>
+                
+                <rect x="100" y="560" width="150" height="50" fill="#C8E6C9" stroke="#4CAF50" stroke-width="2" rx="8"/>
+                <text x="175" y="590" font-size="13" text-anchor="middle">保存到数据库</text>
+                
+                <line x1="175" y1="530" x2="175" y2="560" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+                
+                <path d="M 175 610 Q 175 800 550 800 Q 550 170 550 170" stroke="#4CAF50" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+                
+                <!-- 查看详情分支 -->
+                <rect x="300" y="480" width="150" height="50" fill="#BBDEFB" stroke="#1976D2" stroke-width="2" rx="8"/>
+                <text x="375" y="510" font-size="13" text-anchor="middle">记录详情界面</text>
+                
+                <line x1="590" y1="420" x2="375" y2="480" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+                <text x="470" y="450" font-size="11" fill="#666">点击记录</text>
+                
+                <!-- 详情操作 -->
+                <path d="M 300 570 L 375 610 L 450 570 L 375 530 Z" fill="#FFF3E0" stroke="#FF9800" stroke-width="2"/>
+                <text x="375" y="575" font-size="12" text-anchor="middle">操作?</text>
+                
+                <line x1="375" y1="530" x2="375" y2="570" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+                
+                <!-- 编辑 -->
+                <rect x="270" y="640" width="90" height="40" fill="#FFE0B2" stroke="#F57C00" stroke-width="2" rx="5"/>
+                <text x="315" y="665" font-size="12" text-anchor="middle">编辑</text>
+                
+                <line x1="340" y1="610" x2="315" y2="640" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+                
+                <rect x="270" y="710" width="90" height="40" fill="#C8E6C9" stroke="#4CAF50" stroke-width="2" rx="5"/>
+                <text x="315" y="735" font-size="12" text-anchor="middle">更新数据</text>
+                
+                <line x1="315" y1="680" x2="315" y2="710" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+                
+                <path d="M 315 750 Q 315 800 550 800 Q 550 170 550 170" stroke="#4CAF50" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+                
+                <!-- 删除 -->
+                <rect x="390" y="640" width="90" height="40" fill="#FFCDD2" stroke="#D32F2F" stroke-width="2" rx="5"/>
+                <text x="435" y="665" font-size="12" text-anchor="middle">删除</text>
+                
+                <line x1="410" y1="610" x2="435" y2="640" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+                
+                <rect x="390" y="710" width="90" height="40" fill="#FFCDD2" stroke="#D32F2F" stroke-width="2" rx="5"/>
+                <text x="435" y="735" font-size="12" text-anchor="middle">确认删除</text>
+                
+                <line x1="435" y1="680" x2="435" y2="710" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+                
+                <path d="M 435 750 Q 435 800 550 800 Q 550 170 550 170" stroke="#D32F2F" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+                
+                <!-- 统计分析分支 -->
+                <rect x="850" y="480" width="150" height="50" fill="#BBDEFB" stroke="#1976D2" stroke-width="2" rx="8"/>
+                <text x="925" y="510" font-size="13" text-anchor="middle">统计分析界面</text>
+                
+                <line x1="710" y1="390" x2="925" y2="480" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+                <text x="820" y="430" font-size="11" fill="#666">菜单-统计</text>
+                
+                <rect x="850" y="560" width="150" height="50" fill="#E8F5E9" stroke="#4CAF50" stroke-width="2" rx="8"/>
+                <text x="925" y="580" font-size="12" text-anchor="middle">显示统计信息</text>
+                <text x="925" y="597" font-size="11" text-anchor="middle" fill="#555">(总数/平均/最值)</text>
+                
+                <line x1="925" y1="530" x2="925" y2="560" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+                
+                <path d="M 925 610 Q 925 700 750 700 Q 750 170 750 170" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+                
+                <!-- 导出数据分支 -->
+                <rect x="1050" y="480" width="150" height="50" fill="#BBDEFB" stroke="#1976D2" stroke-width="2" rx="8"/>
+                <text x="1125" y="510" font-size="13" text-anchor="middle">导出CSV</text>
+                
+                <line x1="730" y1="380" x2="1125" y2="480" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+                <text x="930" y="420" font-size="11" fill="#666">菜单-导出</text>
+                
+                <rect x="1050" y="560" width="150" height="50" fill="#E8F5E9" stroke="#4CAF50" stroke-width="2" rx="8"/>
+                <text x="1125" y="580" font-size="12" text-anchor="middle">生成CSV文件</text>
+                <text x="1125" y="597" font-size="11" text-anchor="middle" fill="#555">(系统分享)</text>
+                
+                <line x1="1125" y1="530" x2="1125" y2="560" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+                
+                <path d="M 1125 610 Q 1125 700 750 700 Q 750 170 750 170" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+                
+                <!-- 图例 -->
+                <rect x="50" y="850" width="1200" height="40" fill="#F5F5F5" stroke="#BDBDBD" stroke-width="1" rx="5"/>
+                <text x="70" y="875" font-size="13" font-weight="bold" fill="#333">图例：</text>
+                
+                <ellipse cx="180" cy="870" rx="30" ry="15" fill="#4CAF50" stroke="#2E7D32" stroke-width="1"/>
+                <text x="230" y="875" font-size="11" fill="#555">开始/结束</text>
+                
+                <rect x="330" y="857" width="60" height="26" fill="#007AFF" stroke="#0051D5" stroke-width="1" rx="5"/>
+                <text x="410" y="875" font-size="11" fill="#555">主要流程</text>
+                
+                <path d="M 500 857 L 540 870 L 500 883 L 460 870 Z" fill="#E1BEE7" stroke="#9C27B0" stroke-width="1"/>
+                <text x="560" y="875" font-size="11" fill="#555">判断/选择</text>
+                
+                <rect x="690" y="857" width="60" height="26" fill="#BBDEFB" stroke="#1976D2" stroke-width="1" rx="5"/>
+                <text x="770" y="875" font-size="11" fill="#555">界面/操作</text>
+                
+                <rect x="880" y="857" width="60" height="26" fill="#C8E6C9" stroke="#4CAF50" stroke-width="1" rx="5"/>
+                <text x="960" y="875" font-size="11" fill="#555">数据处理</text>
+            </svg>
+        </div>
+    </div>
+
+    <!-- 数据流程图 -->
+    <div class="section">
+        <h2>三、数据流程图</h2>
+        <div class="description">
+            <strong>说明：</strong>展示数据在应用各层之间的流动过程，从用户输入到数据库存储，再到UI更新的完整链路。
+        </div>
+        <div class="svg-container">
+            <svg width="1000" height="500" xmlns="http://www.w3.org/2000/svg">
+                <!-- 标题 -->
+                <text x="500" y="30" font-size="24" font-weight="bold" text-anchor="middle" fill="#007AFF">数据流程图</text>
+                
+                <!-- 用户输入 -->
+                <ellipse cx="120" cy="100" rx="90" ry="45" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+                <text x="120" y="95" font-size="14" font-weight="bold" text-anchor="middle">用户输入</text>
+                <text x="120" y="112" font-size="11" text-anchor="middle" fill="#555">填写表单</text>
+                
+                <!-- ViewModel验证 -->
+                <rect x="280" y="60" width="140" height="80" fill="#FFF3E0" stroke="#FF9800" stroke-width="2" rx="8"/>
+                <text x="350" y="90" font-size="14" font-weight="bold" text-anchor="middle">ViewModel</text>
+                <text x="350" y="110" font-size="11" text-anchor="middle" fill="#555">数据验证</text>
+                <text x="350" y="125" font-size="11" text-anchor="middle" fill="#555">业务处理</text>
+                
+                <line x1="210" y1="100" x2="280" y2="100" stroke="#007AFF" stroke-width="3" marker-end="url(#arrowblue)"/>
+                <text x="245" y="95" font-size="11" fill="#007AFF" font-weight="bold">事件</text>
+                
+                <!-- Repository -->
+                <rect x="480" y="60" width="140" height="80" fill="#E8F5E9" stroke="#4CAF50" stroke-width="2" rx="8"/>
+                <text x="550" y="90" font-size="14" font-weight="bold" text-anchor="middle">Repository</text>
+                <text x="550" y="110" font-size="11" text-anchor="middle" fill="#555">数据仓库</text>
+                <text x="550" y="125" font-size="11" text-anchor="middle" fill="#555">封装访问</text>
+                
+                <line x1="420" y1="100" x2="480" y2="100" stroke="#FF9800" stroke-width="3" marker-end="url(#arroworange)"/>
+                <text x="450" y="95" font-size="11" fill="#FF9800" font-weight="bold">调用</text>
+                
+                <!-- DAO -->
+                <rect x="680" y="60" width="140" height="80" fill="#C8E6C9" stroke="#388E3C" stroke-width="2" rx="8"/>
+                <text x="750" y="90" font-size="14" font-weight="bold" text-anchor="middle">DAO</text>
+                <text x="750" y="110" font-size="11" text-anchor="middle" fill="#555">数据访问</text>
+                <text x="750" y="125" font-size="11" text-anchor="middle" fill="#555">SQL操作</text>
+                
+                <line x1="620" y1="100" x2="680" y2="100" stroke="#4CAF50" stroke-width="3" marker-end="url(#arrowgreen)"/>
+                <text x="650" y="95" font-size="11" fill="#4CAF50" font-weight="bold">查询</text>
+                
+                <!-- Database -->
+                <rect x="880" y="60" width="100" height="80" fill="#A5D6A7" stroke="#2E7D32" stroke-width="2" rx="8"/>
+                <text x="930" y="90" font-size="14" font-weight="bold" text-anchor="middle">Database</text>
+                <text x="930" y="110" font-size="11" text-anchor="middle" fill="#555">SQLite</text>
+                <text x="930" y="125" font-size="11" text-anchor="middle" fill="#555">持久化</text>
+                
+                <line x1="820" y1="100" x2="880" y2="100" stroke="#388E3C" stroke-width="3" marker-end="url(#arrowgreen)"/>
+                <text x="850" y="95" font-size="11" fill="#388E3C" font-weight="bold">写入</text>
+                
+                <!-- 返回数据流 -->
+                <line x1="880" y1="130" x2="820" y2="130" stroke="#4CAF50" stroke-width="3" marker-end="url(#arrowgreen)"/>
+                <line x1="680" y1="150" x2="620" y2="150" stroke="#4CAF50" stroke-width="3" marker-end="url(#arrowgreen)"/>
+                <line x1="480" y1="170" x2="420" y2="170" stroke="#4CAF50" stroke-width="3" marker-end="url(#arrowgreen)"/>
+                
+                <text x="850" y="125" font-size="11" fill="#4CAF50" font-weight="bold">返回</text>
+                <text x="650" y="145" font-size="11" fill="#4CAF50" font-weight="bold">Flow</text>
+                <text x="450" y="165" font-size="11" fill="#4CAF50" font-weight="bold">StateFlow</text>
+                
+                <!-- UI更新 -->
+                <rect x="280" y="220" width="140" height="80" fill="#BBDEFB" stroke="#1976D2" stroke-width="2" rx="8"/>
+                <text x="350" y="250" font-size="14" font-weight="bold" text-anchor="middle">UI Layer</text>
+                <text x="350" y="270" font-size="11" text-anchor="middle" fill="#555">Compose UI</text>
+                <text x="350" y="285" font-size="11" text-anchor="middle" fill="#555">自动更新</text>
+                
+                <line x1="350" y1="170" x2="350" y2="220" stroke="#1976D2" stroke-width="3" marker-end="url(#arrowblue)"/>
+                <text x="365" y="200" font-size="11" fill="#1976D2" font-weight="bold">观察状态</text>
+                
+                <!-- 用户查看 -->
+                <ellipse cx="120" cy="260" rx="90" ry="45" fill="#E1BEE7" stroke="#9C27B0" stroke-width="2"/>
+                <text x="120" y="255" font-size="14" font-weight="bold" text-anchor="middle">用户查看</text>
+                <text x="120" y="272" font-size="11" text-anchor="middle" fill="#555">界面展示</text>
+                
+                <line x1="280" y1="260" x2="210" y2="260" stroke="#1976D2" stroke-width="3" marker-end="url(#arrowblue)"/>
+                <text x="245" y="255" font-size="11" fill="#1976D2" font-weight="bold">渲染</text>
+                
+                <!-- 响应式数据流说明 -->
+                <rect x="50" y="350" width="900" height="120" fill="#FFF9C4" stroke="#FBC02D" stroke-width="2" rx="10"/>
+                <text x="500" y="380" font-size="16" font-weight="bold" text-anchor="middle" fill="#333">响应式数据流特点</text>
+                
+                <text x="70" y="410" font-size="13" fill="#555">
+                    <tspan font-weight="bold">1. 单向数据流：</tspan>数据从Database → DAO → Repository → ViewModel → UI，清晰可控
+                </text>
+                <text x="70" y="430" font-size="13" fill="#555">
+                    <tspan font-weight="bold">2. Flow响应式：</tspan>数据库变化自动通知UI，无需手动刷新
+                </text>
+                <text x="70" y="450" font-size="13" fill="#555">
+                    <tspan font-weight="bold">3. 生命周期安全：</tspan>StateFlow与Lifecycle绑定，自动管理订阅和取消
+                </text>
+            </svg>
+        </div>
+    </div>
+
+    <!-- 导航流程图 -->
+    <div class="section">
+        <h2>四、导航流程图</h2>
+        <div class="description">
+            <strong>说明：</strong>展示应用各个界面之间的导航关系和跳转逻辑。
+        </div>
+        <div class="svg-container">
+            <svg width="900" height="600" xmlns="http://www.w3.org/2000/svg">
+                <!-- 标题 -->
+                <text x="450" y="30" font-size="24" font-weight="bold" text-anchor="middle" fill="#007AFF">导航流程图</text>
+                
+                <!-- 主列表页 -->
+                <rect x="325" y="80" width="250" height="100" fill="#007AFF" stroke="#0051D5" stroke-width="3" rx="10"/>
+                <text x="450" y="115" font-size="18" font-weight="bold" text-anchor="middle" fill="white">MeasurementListScreen</text>
+                <text x="450" y="135" font-size="13" text-anchor="middle" fill="white">测量记录列表（主页）</text>
+                <text x="450" y="155" font-size="11" text-anchor="middle" fill="white">路由: measurement_list</text>
+                
+                <!-- 添加页面 -->
+                <rect x="50" y="280" width="220" height="80" fill="#4CAF50" stroke="#2E7D32" stroke-width="2" rx="8"/>
+                <text x="160" y="310" font-size="15" font-weight="bold" text-anchor="middle" fill="white">AddMeasurement</text>
+                <text x="160" y="330" font-size="12" text-anchor="middle" fill="white">添加记录界面</text>
+                <text x="160" y="345" font-size="10" text-anchor="middle" fill="white">add_measurement</text>
+                
+                <line x1="350" y1="180" x2="200" y2="280" stroke="#4CAF50" stroke-width="2" marker-end="url(#arrowgreen)"/>
+                <text x="260" y="220" font-size="11" fill="#4CAF50">点击+按钮</text>
+                
+                <line x1="160" y1="280" x2="350" y2="180" stroke="#999" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrowgray)"/>
+                <text x="240" y="240" font-size="11" fill="#999">保存/取消</text>
+                
+                <!-- 详情页面 -->
+                <rect x="340" y="280" width="220" height="80" fill="#FF9800" stroke="#F57C00" stroke-width="2" rx="8"/>
+                <text x="450" y="310" font-size="15" font-weight="bold" text-anchor="middle" fill="white">MeasurementDetail</text>
+                <text x="450" y="330" font-size="12" text-anchor="middle" fill="white">记录详情界面</text>
+                <text x="450" y="345" font-size="10" text-anchor="middle" fill="white">detail/{id}</text>
+                
+                <line x1="450" y1="180" x2="450" y2="280" stroke="#FF9800" stroke-width="2" marker-end="url(#arroworange)"/>
+                <text x="470" y="230" font-size="11" fill="#FF9800">点击记录卡片</text>
+                
+                <line x1="450" y1="280" x2="450" y2="180" stroke="#999" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrowgray)"/>
+                <text x="410" y="250" font-size="11" fill="#999">返回</text>
+                
+                <defs>
+                    <marker id="arrowgray" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L9,3 z" fill="#999" />
+                    </marker>
+                </defs>
+                
+                <!-- 编辑页面 -->
+                <rect x="340" y="440" width="220" height="80" fill="#9C27B0" stroke="#7B1FA2" stroke-width="2" rx="8"/>
+                <text x="450" y="470" font-size="15" font-weight="bold" text-anchor="middle" fill="white">EditMeasurement</text>
+                <text x="450" y="490" font-size="12" text-anchor="middle" fill="white">编辑记录界面</text>
+                <text x="450" y="505" font-size="10" text-anchor="middle" fill="white">edit/{id}</text>
+                
+                <line x1="450" y1="360" x2="450" y2="440" stroke="#9C27B0" stroke-width="2" marker-end="url(#arrowpurple)"/>
+                <text x="470" y="400" font-size="11" fill="#9C27B0">点击编辑</text>
+                
+                <line x1="430" y1="440" x2="410" y2="180" stroke="#999" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrowgray)"/>
+                <text x="380" y="310" font-size="11" fill="#999">保存/取消</text>
+                
+                <defs>
+                    <marker id="arrowpurple" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L9,3 z" fill="#9C27B0" />
+                    </marker>
+                </defs>
+                
+                <!-- 统计页面 -->
+                <rect x="630" y="280" width="220" height="80" fill="#2196F3" stroke="#1565C0" stroke-width="2" rx="8"/>
+                <text x="740" y="310" font-size="15" font-weight="bold" text-anchor="middle" fill="white">StatisticsScreen</text>
+                <text x="740" y="330" font-size="12" text-anchor="middle" fill="white">统计分析界面</text>
+                <text x="740" y="345" font-size="10" text-anchor="middle" fill="white">statistics</text>
+                
+                <line x1="550" y1="180" x2="700" y2="280" stroke="#2196F3" stroke-width="2" marker-end="url(#arrowblue)"/>
+                <text x="640" y="220" font-size="11" fill="#2196F3">菜单-统计</text>
+                
+                <line x1="700" y1="280" x2="550" y2="180" stroke="#999" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrowgray)"/>
+                <text x="640" y="240" font-size="11" fill="#999">返回</text>
+                
+                <!-- 图例 -->
+                <rect x="50" y="550" width="800" height="35" fill="#F5F5F5" stroke="#BDBDBD" stroke-width="1" rx="5"/>
+                <text x="70" y="572" font-size="12" font-weight="bold" fill="#333">说明：</text>
+                
+                <line x1="150" y1="567" x2="210" y2="567" stroke="#4CAF50" stroke-width="2" marker-end="url(#arrowgreen)"/>
+                <text x="230" y="572" font-size="11" fill="#555">前进导航</text>
+                
+                <line x1="350" y1="567" x2="410" y2="567" stroke="#999" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrowgray)"/>
+                <text x="430" y="572" font-size="11" fill="#555">返回导航</text>
+                
+                <text x="580" y="572" font-size="11" fill="#555">所有页面共享同一ViewModel</text>
+            </svg>
+        </div>
+    </div>
+
+    <div class="section" style="background: #E3F2FD; border-left: 5px solid #007AFF;">
+        <h2 style="color: #007AFF;">总结说明</h2>
+        <p style="font-size: 14px; line-height: 1.8; color: #333;">
+            <strong>1. MVVM架构图</strong>：展示了应用的三层架构，View层负责UI展示，ViewModel层管理状态和业务逻辑，Model层负责数据存储和访问。三层通过Flow实现响应式数据流，确保数据变化自动反映到UI。v2.0新增CheckResult检核类，自动计算检核结果。
+        </p>
+        <p style="font-size: 14px; line-height: 1.8; color: #333;">
+            <strong>2. 应用主流程图</strong>：描述了用户从启动应用到完成各种操作的完整流程。包括查看列表、添加记录、编辑删除、统计分析和数据导出等核心功能。
+        </p>
+        <p style="font-size: 14px; line-height: 1.8; color: #333;">
+            <strong>3. 数据流程图</strong>：展示了数据在应用各层之间的流动。从用户输入开始，经过ViewModel验证，通过Repository和DAO存入数据库，再通过Flow响应式返回到UI，形成完整的数据闭环。
+        </p>
+        <p style="font-size: 14px; line-height: 1.8; color: #333;">
+            <strong>4. 导航流程图</strong>：说明了应用的页面导航结构。主列表页作为中心，可以导航到添加、详情、编辑和统计页面，所有子页面都可以返回主页。
+        </p>
+        <p style="font-size: 14px; line-height: 1.8; color: #333; margin-top: 20px;">
+            <strong>技术特点</strong>：采用Jetpack Compose声明式UI、Kotlin协程异步处理、Room数据库持久化、Flow响应式数据流等现代Android开发技术，确保应用性能优秀、代码简洁、易于维护。v2.0新增测站检核功能，符合国家测量规范（竖直角限差18″，测距限差10mm）。
+        </p>
+        <div style="background: #FFF9C4; padding: 15px; border-radius: 5px; margin: 15px 0; border-left: 4px solid #FF9800;">
+            <strong style="color: #FF9800;">v2.0 更新说明</strong>：
+            <ul style="margin: 10px 0; padding-left: 20px;">
+                <li>数据库版本升级至v2，新增4个检核字段（盘左盘右竖直角、两次测距）</li>
+                <li>新增CheckResult数据类，自动计算检核差值和判断超限状态</li>
+                <li>录入界面实时显示检核结果，超限时红色警告</li>
+                <li>详情界面展示完整检核信息和状态标签</li>
+                <li>样例数据包含多种检核场景（合格、单项超限、双超限）</li>
+            </ul>
+        </div>
+    </div>
+
+</body>
+</html>
+
